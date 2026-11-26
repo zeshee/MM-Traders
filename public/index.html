@@ -1,71 +1,30 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071b3a">
-  <title>MM Traders — Business Dashboard</title>
-  <link rel="stylesheet" href="/styles.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#071b3a">
+  <meta name="description" content="MM Traders mobile phone business dashboard"><title>MM Traders — ERP Dashboard</title><link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div class="app-shell">
+  <div class="drawer-scrim" id="drawerScrim"></div>
+  <div class="app-shell" id="appShell">
     <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#dashboard" aria-label="MM Traders home">
-        <div class="brand-mark"><span>MM</span><i></i></div>
-        <strong>MM Traders</strong><small>Trade · Grow · Succeed</small>
-      </a>
-      <nav class="main-nav" aria-label="Main navigation">
-        <a class="nav-link active" href="#dashboard" data-page="Dashboard"><span class="nav-icon">⌂</span>Dashboard</a>
-        <a class="nav-link" href="#sales" data-page="Sales"><span class="nav-icon">🛒</span>Sales</a>
-        <a class="nav-link" href="#purchases" data-page="Purchases"><span class="nav-icon">🛒</span>Purchases</a>
-        <a class="nav-link" href="#inventory" data-page="Inventory"><span class="nav-icon">▣</span>Inventory</a>
-        <a class="nav-link" href="#accounts" data-page="Accounts"><span class="nav-icon">▤</span>Accounts</a>
-        <a class="nav-link" href="#reports" data-page="Reports"><span class="nav-icon">▥</span>Reports</a>
-        <a class="nav-link" href="#customers" data-page="Customers"><span class="nav-icon">♧</span>Customers</a>
-        <a class="nav-link" href="#suppliers" data-page="Suppliers"><span class="nav-icon">⬡</span>Suppliers</a>
-        <a class="nav-link" href="#employees" data-page="Employees"><span class="nav-icon">♙</span>Employees</a>
-        <a class="nav-link" href="#settings" data-page="Settings"><span class="nav-icon">⚙</span>Settings</a>
-        <a class="nav-link" href="#system-tools" data-page="System Tools"><span class="nav-icon">⚙</span>System Tools</a>
-      </nav>
-      <a class="nav-link logout" href="#logout" id="logout"><span class="nav-icon">⇥</span>Logout</a>
+      <a class="brand" href="#dashboard" aria-label="MM Traders dashboard"><span class="brand-mark">MM<i></i></span><strong>MM Traders</strong><small>Trade · Grow · Succeed</small></a>
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation"></nav>
+      <button class="nav-link logout" id="logoutButton" type="button"><span class="nav-icon" data-icon="logout"></span><span class="nav-label">Logout</span></button>
     </aside>
-
     <main class="main-area">
       <header class="topbar">
-        <button class="icon-button menu-button" id="menuToggle" aria-label="Toggle menu">☰</button>
-        <form class="search-form" id="searchForm"><input id="globalSearch" type="search" placeholder="Search by Bill No, Item, or Customer..." aria-label="Search"><button aria-label="Search">⌕</button></form>
-        <div class="topbar-right"><div class="date-box"><span class="calendar-icon">▦</span><div><b id="todayDate">21 Nov 2026</b><small id="todayTime">Sat, 08:15 PM</small></div></div><span class="top-divider"></span><button class="icon-button notification" aria-label="Notifications">♟<i>3</i></button><button class="profile"><span class="avatar">👨🏻</span><span>Admin</span><span>⌄</span></button></div>
+        <button class="icon-button menu-button" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="true"><span data-icon="menu"></span></button>
+        <form class="search-form" id="searchForm" role="search"><span class="search-symbol" data-icon="search"></span><input id="globalSearch" type="search" placeholder="Search by Invoice No, Bill No, Mobile, or Customer..." aria-label="Search business records"><button type="submit" aria-label="Submit search"><span data-icon="search"></span></button></form>
+        <div class="topbar-right"><div class="date-box"><span class="calendar-icon" data-icon="calendar"></span><div><b id="todayDate">—</b><small id="todayTime">—</small></div></div><span class="top-divider"></span><button class="icon-button notification" id="notificationButton" type="button" aria-label="Notifications"><span data-icon="bell"></span><i id="notificationCount">0</i></button><div class="profile-wrap"><button class="profile" id="profileButton" type="button" aria-expanded="false"><span class="avatar" data-icon="user"></span><span class="profile-copy"><b id="userName">Admin</b><small id="userRole">Admin</small></span><span class="chevron" data-icon="chevron"></span></button><div class="profile-menu" id="profileMenu" hidden><span id="profileIdentity">Admin · Admin</span><button type="button" id="profileLogout">Sign out</button></div></div></div>
       </header>
-
-      <section class="welcome-banner"><div><h1>Welcome to MM Traders</h1><p>Your Business, Our Priority</p></div><div class="banner-chart" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><b>↗</b></div></section>
-
-      <div class="page-content" id="pageContent">
-        <section class="stats-grid" aria-label="Business totals">
-          <article class="stat-card"><div class="stat-icon blue">🛒</div><div class="stat-copy"><span>Total Sales</span><strong>Rs. 785,000</strong><em class="positive">↑ +12%</em></div><div class="sparkline blue-line">⌁⌁⌁</div></article>
-          <article class="stat-card"><div class="stat-icon green">🛒</div><div class="stat-copy"><span>Total Purchases</span><strong>Rs. 620,000</strong><em class="positive">↑ +8%</em></div><div class="sparkline green-line">⌁⌁⌁</div></article>
-          <article class="stat-card"><div class="stat-icon purple">⬡</div><div class="stat-copy"><span>Stock Value</span><strong>Rs. 1,245,000</strong><a href="#inventory" data-page="Inventory">View Details →</a></div><div class="sparkline purple-line">⌁⌁⌁</div></article>
-          <article class="stat-card"><div class="stat-icon orange">▣</div><div class="stat-copy"><span>Cash in Hand</span><strong>Rs. 125,000</strong><a href="#accounts" data-page="Accounts">View Details →</a></div><div class="sparkline orange-line">⌁⌁⌁</div></article>
-        </section>
-
-        <section class="dashboard-grid primary-grid">
-          <article class="panel sales-panel"><div class="panel-heading"><h2><span>▥</span> Sales Overview</h2><select aria-label="Sales chart time period"><option>This Month</option><option>Last Month</option><option>This Year</option></select></div><div class="chart-legend"><span><i class="dot blue-dot"></i>Sales</span><span><i class="dot green-dot"></i>Purchases</span></div><div class="bar-chart"><div class="y-labels"><span>800K</span><span>600K</span><span>400K</span><span>200K</span><span>0</span></div><div class="plot"><div class="grid-lines"><i></i><i></i><i></i><i></i><i></i></div><div class="bar-groups"><div class="bar-group"><i class="bar sales-bar" style="height:58%"></i><i class="bar purchase-bar" style="height:43%"></i><small>Jul</small></div><div class="bar-group"><i class="bar sales-bar" style="height:61%"></i><i class="bar purchase-bar" style="height:46%"></i><small>Aug</small></div><div class="bar-group"><i class="bar sales-bar" style="height:68%"></i><i class="bar purchase-bar" style="height:53%"></i><small>Sep</small></div><div class="bar-group"><i class="bar sales-bar" style="height:78%"></i><i class="bar purchase-bar" style="height:63%"></i><small>Oct</small></div><div class="bar-group"><i class="bar sales-bar" style="height:88%"></i><i class="bar purchase-bar" style="height:72%"></i><small>Nov</small></div></div></div></div></article>
-
-          <article class="panel activity-panel"><div class="panel-heading"><h2><span>⚡</span> Recent Activities</h2><a href="#sales" data-page="Sales">View All →</a></div><div class="activity-list"><div class="activity-row"><i class="activity-icon green">🛒</i><div><b>New Sale Bill #S-00025</b><small>Today 07:45 PM</small></div><strong class="positive">Rs. 48,000</strong></div><div class="activity-row"><i class="activity-icon blue">🛒</i><div><b>New Purchase Bill #P-00018</b><small>Today 06:20 PM</small></div><strong class="blue-text">Rs. 75,000</strong></div><div class="activity-row"><i class="activity-icon purple">⬡</i><div><b>Stock Updated: 50 PCs</b><small>Today 05:10 PM</small></div></div><div class="activity-row"><i class="activity-icon green pale">♙</i><div><b>New Customer: Ali Traders</b><small>Today 04:30 PM</small></div></div></div></article>
-
-          <article class="panel quick-panel"><div class="panel-heading"><h2><span>✋</span> Quick Actions</h2></div><div class="quick-grid"><button class="quick-action green-tint" data-action="New Sale"><span>🛒</span>New Sale</button><button class="quick-action blue-tint" data-action="New Purchase"><span>🛒</span>New Purchase</button><button class="quick-action orange-tint" data-action="Add Product"><span>📦</span>Add Product</button><button class="quick-action purple-tint" data-action="Add Customer"><span>♙</span>Add Customer</button><button class="quick-action blue-tint" data-action="View Reports"><span>▥</span>View Reports</button><button class="quick-action green-tint" data-action="Backup Data"><span>▤</span>Backup Data</button></div></article>
-        </section>
-
-        <section class="dashboard-grid lower-grid">
-          <article class="panel list-panel"><div class="panel-heading"><h2><span>🏆</span> Top Selling Items</h2><a href="#inventory" data-page="Inventory">View All →</a></div><div class="table-list"><div><b>1</b><span class="product-thumb monitor">▰</span><span>LED Monitor 24"</span><strong>120 pcs</strong></div><div><b>2</b><span class="product-thumb mouse">◕</span><span>Wireless Mouse</span><strong>95 pcs</strong></div><div><b>3</b><span class="product-thumb keyboard">▤</span><span>Keyboard</span><strong>80 pcs</strong></div><div><b>4</b><span class="product-thumb cable">⌁</span><span>USB 32GB</span><strong>70 pcs</strong></div><div><b>5</b><span class="product-thumb bag">▣</span><span>Laptop Bag</span><strong>60 pcs</strong></div></div></article>
-          <article class="panel list-panel"><div class="panel-heading"><h2><span>⚠️</span> Stock Alert</h2><a href="#inventory" data-page="Inventory">View All →</a></div><div class="table-list stock-list"><div><b class="alert-mark danger">!</b><span class="product-thumb laptop">▰</span><span>HP Laptops</span><strong class="danger-text">Only 5 in Stock</strong></div><div><b class="alert-mark danger">!</b><span class="product-thumb mouse">◕</span><span>Wireless Mouse</span><strong class="danger-text">Only 10 in Stock</strong></div><div><b class="alert-mark warning">!</b><span class="product-thumb cable">⌁</span><span>USB Cable</span><strong class="danger-text">Only 15 in Stock</strong></div><div><b class="alert-mark okay">✓</b><span class="product-thumb pad">▰</span><span>Mouse Pad</span><strong class="positive">Stock OK</strong></div></div></article>
-          <article class="panel summary-panel"><div class="panel-heading"><h2><span>◷</span> Business Summary</h2></div><div class="summary-rows"><div><span>Total Sales (MTD)</span><b class="positive">Rs. 785,000</b></div><div><span>Total Purchases (MTD)</span><b class="blue-text">Rs. 620,000</b></div><div><span>Profit (Approx.)</span><b class="positive">Rs. 165,000</b></div><div><span>Total Customers</span><b class="blue-text">245</b></div><div><span>Total Products</span><b class="blue-text">1,250</b></div></div></article>
-        </section>
-        <footer class="app-footer"><span>MM Traders ERP · Demo dashboard</span><a href="/download-project.zip">Download ZIP</a></footer>
-      </div>
+      <section class="welcome-banner"><div><span class="eyebrow">MOBILE PHONE BUSINESS MANAGEMENT</span><h1 id="welcomeTitle">Welcome to MM Traders</h1><p>Your Business, Our Priority</p></div><div class="banner-art" aria-hidden="true"><span class="banner-orbit"></span><span class="banner-phone">▯</span><div class="banner-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div><b>↗</b></div></section>
+      <div class="page-content" id="pageContent"><div class="loading-state" id="loadingState"><span class="spinner"></span>Loading your dashboard…</div></div>
+      <footer class="app-footer"><span>MM Traders ERP · Phase 1 dashboard</span><span><a href="/download-project.zip">Download project ZIP</a><i>·</i><span id="dataSourceLabel">Checking data source…</span></span></footer>
     </main>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <dialog id="actionDialog"><form method="dialog" id="actionForm"><div class="dialog-head"><h2 id="dialogTitle">Create</h2><button class="close-dialog" aria-label="Close">×</button></div><div class="dialog-fields" id="dialogFields"></div><div class="dialog-actions"><button class="cancel-button">Cancel</button><button class="submit-button" id="submitAction" value="save">Save</button></div></form></dialog>
-  <script src="/app.js"></script>
+  <dialog id="actionDialog"><form method="dialog" id="actionForm"><div class="dialog-head"><h2 id="dialogTitle">Coming soon</h2><button class="close-dialog" type="button" id="closeDialog" aria-label="Close">×</button></div><div class="dialog-body" id="dialogBody"></div><div class="dialog-actions"><button class="submit-button" type="button" id="dialogConfirm">OK</button></div></form></dialog>
+  <script src="/app.js" defer></script>
 </body>
 </html>
