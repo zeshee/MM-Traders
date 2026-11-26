@@ -1,1 +1,1 @@
-GitHub Pages serves the root index.html. It loads the existing frontend files from public/ and provides an empty-data static preview. No database or Node API runs on GitHub Pages. Use npm start locally or deploy the Node server for live APIs.
+Static dashboard preview only. Live data and authentication require the Node server.
