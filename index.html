@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081d3b">
+  <title>MM Traders — ERP Dashboard</title>
+  <link rel="stylesheet" href="./public/styles.css">
+</head>
+<body>
+  <div class="drawer-scrim" id="drawerScrim"></div>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="MM Traders dashboard"><span class="brand-mark">MM<i></i></span><strong>MM Traders</strong><small>Trade · Grow · Succeed</small></a>
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation"></nav>
+      <button class="nav-link logout" id="logoutButton" type="button"><span class="nav-icon" data-icon="logout"></span><span class="nav-label">Logout</span></button>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menuToggle" type="button" aria-label="Toggle navigation"><span data-icon="menu"></span></button>
+        <form class="search-form" id="searchForm" role="search"><input id="globalSearch" type="search" placeholder="Search by Invoice No, Bill No, Mobile, or Customer..." aria-label="Search business records"><button type="submit" aria-label="Submit search"><span data-icon="search"></span></button></form>
+        <div class="topbar-right"><div class="date-box"><span class="calendar-icon" data-icon="calendar"></span><div><b id="todayDate">—</b><small id="todayTime">—</small></div></div><span class="top-divider"></span><button class="icon-button notification" id="notificationButton" type="button" aria-label="Notifications"><span data-icon="bell"></span><i id="notificationCount">0</i></button><div class="profile-wrap"><button class="profile" id="profileButton" type="button" aria-expanded="false"><span class="avatar" data-icon="user"></span><span class="profile-copy"><b id="userName">Admin</b><small id="userRole">Admin</small></span><span class="chevron" data-icon="chevron"></span></button><div class="profile-menu" id="profileMenu" hidden><span id="profileIdentity">Admin · Admin</span><button type="button" id="profileLogout">Sign out</button></div></div></div>
+      </header>
+      <section class="welcome-banner"><div><span class="eyebrow">MOBILE PHONE BUSINESS MANAGEMENT</span><h1>Welcome to MM Traders</h1><p>Your Business, Our Priority</p></div><div class="banner-art" aria-hidden="true"><span class="banner-orbit"></span><span class="banner-phone">▯</span><div class="banner-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div><b>↗</b></div></section>
+      <div class="page-content" id="pageContent"><div class="loading-state"><span class="spinner"></span>Loading dashboard…</div></div>
+      <footer class="app-footer"><span>MM Traders ERP · Phase 1 dashboard</span><span>GitHub Pages preview · No database connected</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="actionDialog"><div class="dialog-head"><h2 id="dialogTitle">Phase 1</h2><button class="close-dialog" type="button" id="closeDialog" aria-label="Close">×</button></div><div class="dialog-body" id="dialogBody"></div><div class="dialog-actions"><button class="submit-button" type="button" id="dialogConfirm">OK</button></div></dialog>
+  <script>
+    // GitHub Pages serves static files only. Provide honest empty API responses so the dashboard preview renders without a Node server.
+    if (location.hostname.endsWith('github.io')) {
+      const nativeFetch = window.fetch.bind(window);
+      window.fetch = async (input, init) => {
+        const url = new URL(typeof input === 'string' ? input : input.url, location.href);
+        if (url.pathname === '/api/dashboard' || url.pathname.endsWith('/api/dashboard')) {
+          const today = new Date();
+          const months = Array.from({length: 6}, (_, i) => { const d = new Date(today.getFullYear(), today.getMonth() - 5 + i, 1); return {label: new Intl.DateTimeFormat('en', {month:'short'}).format(d), sales:0, purchases:0}; });
+          return new Response(JSON.stringify({source:'empty-unconfigured', user:{name:'Admin',role:'Admin'}, metrics:{totalSales:0,salesGrowth:null,totalPurchases:0,purchaseGrowth:null,stockValue:0,cashInHand:0,salesMtd:0,purchasesMtd:0,grossProfit:null,customers:0,suppliers:0,products:0,receivables:0,payables:0},months,activities:[],topProducts:[],lowStock:[]}), {headers:{'Content-Type':'application/json'}});
+        }
+        if (url.pathname.endsWith('/api/search')) return new Response(JSON.stringify({results:[],configured:false}), {headers:{'Content-Type':'application/json'}});
+        if (url.pathname.endsWith('/api/session')) return new Response(JSON.stringify({authenticated:false,authConfigured:false}), {headers:{'Content-Type':'application/json'}});
+        return nativeFetch(input, init);
+      };
+      document.addEventListener('click', event => { const button = event.target.closest('[data-action="Backup Data"]'); if (button) { event.preventDefault(); event.stopImmediatePropagation(); const toast = document.getElementById('toast'); toast.textContent = 'ZIP download is available when running the Node app; this GitHub Pages preview is static.'; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 3200); } }, true);
+    }
+  </script>
+  <script src="./public/app.js" defer></script>
+</body>
+</html>
